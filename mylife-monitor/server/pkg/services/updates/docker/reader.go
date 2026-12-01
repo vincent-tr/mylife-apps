@@ -42,6 +42,10 @@ type reader struct {
 }
 
 func (r *reader) processDir(directory string, nodes []string) error {
+	if err := r.processWatchFile(directory, nodes); err != nil {
+		return err
+	}
+
 	for _, backend := range r.backends {
 		isBackend, err := backend.IsProjectDir(r, directory)
 		if err != nil {
